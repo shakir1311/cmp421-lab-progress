@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CMP421 lab progress</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><b>CMP421 · Lab progress</b><span>Weeks 5 to 8, for the module team</span></div>
+  <div id="tools" hidden>
+    <button id="refresh">Refresh</button>
+    <button id="csv">Download CSV</button>
+    <span id="updated"></span>
+  </div>
+</header>
+<main>
+  <form id="unlock" class="card">
+    <h1>Teacher's dashboard</h1>
+    <p>Students' progress is stored encrypted. Enter the teacher password to decrypt it in this browser; the password and
+      the decrypted progress never leave this computer.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Teacher password" required>
+    <button type="submit">Unlock</button>
+    <p id="msg"></p>
+  </form>
+  <section id="board" hidden>
+    <div class="filters">
+      <input id="find" placeholder="Find a student ID">
+      <label><input type="checkbox" id="incomplete"> Only students with an unfinished week</label>
+    </div>
+    <table id="table"></table>
+    <p class="note">A student's progress is saved each time they complete a step, so a step in progress does not show
+      yet. GitHub may take up to five minutes to show the newest saves.</p>
+    <div id="detail"></div>
+  </section>
+</main>
+<script src="dashboard.js"></script>
+</body>
+</html>
