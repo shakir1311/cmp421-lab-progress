@@ -38,6 +38,8 @@ exports the table. GitHub may take up to five minutes to show the newest saves.
 
 ## Limits
 
-A lab saves a week at most once a minute, and only when a step or a check has been completed since the last save; a class of
-60 students therefore stays well within GitHub's limit of 500 writes per hour. Anyone who knows a student ID and holds the
-lab's secret can read that student's progress, which is why the secret is kept in the lab VM only.
+A lab saves a student's progress at most once every ten minutes, at once when a week is completed, when the student
+presses *Save now*, and when the lab VM shuts down; a class of 80 students therefore stays within GitHub's limit of 500
+writes per hour. Every save is a commit, so an overwritten or deleted file can be restored from the branch's history.
+Anyone who knows a student ID and holds the lab's secret can read that student's progress, which is why the secret is kept
+in the lab VM only; a student ID is, in the same way, all a student needs to resume their work.

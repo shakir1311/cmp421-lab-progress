@@ -39,7 +39,8 @@ async function load() {
       (STUDENTS[p.student] ??= { id: p.student, weeks: {} }).weeks[p.week] = { ...p, saved: sealed.saved };
     } catch (e) { console.warn("could not read", f.path, e); }
   }));
-  $("#updated").textContent = `${Object.keys(STUDENTS).length} students · loaded ${new Date().toLocaleTimeString()}`;
+  const n = Object.keys(STUDENTS).length;
+  $("#updated").textContent = `${n} ${n === 1 ? "student" : "students"} · loaded ${new Date().toLocaleTimeString()}`;
   render();
 }
 
