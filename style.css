@@ -28,3 +28,6 @@ ul.steps { list-style: none; padding: 0; } ul.steps li { padding: .1rem 0; } ul.
   body { background: #fff; } header button, .filters, #unlock { display: none; }
   table, .answer { break-inside: avoid; } td.full, td.part, td.none { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+#unlock .stay { display: block; margin: .6rem 0; font-size: .9rem; color: #444; }
+.filters label { margin-left: 1rem; }
+#unlock .stay input { width: auto; margin: 0 .4rem 0 0; vertical-align: middle; }

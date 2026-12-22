@@ -13,6 +13,7 @@
   <div id="tools" hidden>
     <button id="refresh">Refresh</button>
     <button id="csv">Download CSV</button>
+    <button id="signout" title="Forget the unlocked key on this computer">Sign out</button>
     <span id="updated"></span>
   </div>
 </header>
@@ -22,6 +23,7 @@
     <p>Students' progress is stored encrypted. Enter the teacher password to decrypt it in this browser; the password and
       the decrypted progress never leave this computer.</p>
     <input id="pw" type="password" autocomplete="current-password" placeholder="Teacher password" required>
+    <label class="stay"><input type="checkbox" id="stay" checked> Stay signed in on this computer</label>
     <button type="submit">Unlock</button>
     <p id="msg"></p>
   </form>
@@ -29,6 +31,7 @@
     <div class="filters">
       <input id="find" placeholder="Find a student ID">
       <label><input type="checkbox" id="incomplete"> Only students with an unfinished week</label>
+      <label><input type="checkbox" id="showtests"> Show test students (IDs starting with TEST)</label>
     </div>
     <table id="table"></table>
     <p class="note">A lab saves a student's progress within ten minutes of a completed step, at once when a week is

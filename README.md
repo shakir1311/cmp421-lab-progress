@@ -28,7 +28,7 @@ ID at the start of a lab, the lab restores the work saved earlier, and every com
 3. Run `bash publish.sh --reset-data` in this folder. It publishes the dashboard, empties the progress branch (saves made
    under earlier keys cannot be read) and turns on GitHub Pages.
 4. Build the lab VM with the four files of `secrets/cmp421-progress/` in `/opt/cmp421/progress/`. Without them, the lab
-   runs offline and progress is kept only in the record that the student downloads.
+   runs offline and keeps progress only on that PC, for the day.
 
 ## Reading the dashboard
 
