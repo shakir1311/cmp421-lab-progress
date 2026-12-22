@@ -5,39 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>CMP421 lab progress</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div><b>CMP421 · Lab progress</b><span>Weeks 5 to 8, for the module team</span></div>
-  <div id="tools" hidden>
-    <button id="refresh">Refresh</button>
-    <button id="csv">Download CSV</button>
-    <button id="signout" title="Forget the unlocked key on this computer">Sign out</button>
-    <span id="updated"></span>
+<header class="top">
+  <div class="brand"><b>CMP421 · Lab progress</b><span>Weeks 5 to 8 with the assessed work, for the module team</span></div>
+  <div id="tools" class="tools" hidden>
+    <span id="updated" class="updated"></span>
+    <button id="refresh" class="btn light" type="button">Refresh</button>
+    <label class="auto" title="Reloads every two minutes while this tab is open"><input type="checkbox" id="auto" checked> Auto-refresh</label>
+    <button id="signout" class="btn ghost" type="button" title="Forget the unlocked key on this computer">Sign out</button>
   </div>
 </header>
+<div id="banner" class="banner" hidden role="alert"><span id="bannertext"></span> <button id="retry" class="btn" type="button">Retry</button></div>
 <main>
-  <form id="unlock" class="card">
+  <form id="unlock" class="card signin">
     <h1>Teacher's dashboard</h1>
-    <p>Students' progress is stored encrypted. Enter the teacher password to decrypt it in this browser; the password and
-      the decrypted progress never leave this computer.</p>
+    <p>Students' progress is stored encrypted. The teacher password decrypts it in this browser; the password and the decrypted
+      progress never leave this computer.</p>
     <input id="pw" type="password" autocomplete="current-password" placeholder="Teacher password" required>
     <label class="stay"><input type="checkbox" id="stay" checked> Stay signed in on this computer</label>
-    <button type="submit">Unlock</button>
-    <p id="msg"></p>
+    <button class="btn primary" type="submit">Unlock</button>
+    <p id="msg" class="msg"></p>
   </form>
+
   <section id="board" hidden>
-    <div class="filters">
-      <input id="find" placeholder="Find a student ID">
-      <label><input type="checkbox" id="incomplete"> Only students with an unfinished week</label>
+    <div id="tiles" class="tiles"></div>
+
+    <div class="charts">
+      <section class="panel">
+        <div class="panel-head"><h2>Completion by week</h2></div>
+        <p class="sub">Students who completed, started or have not started each week; the assessed work counts in Weeks 5 and 8.
+          Click a bar to list those students.</p>
+        <div id="weeklegend" class="legend"></div>
+        <div id="weekchart" class="chart"></div>
+        <details class="tableview"><summary>Show as a table</summary><div id="weektable"></div></details>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Step completion</h2><div id="stepweek" class="seg" role="group" aria-label="Week"></div></div>
+        <p class="sub">Students who completed each step, in the order of the lab. Click a bar to list those who have not.</p>
+        <div id="stepchart" class="chart"></div>
+        <details class="tableview"><summary>Show as a table</summary><div id="steptable"></div></details>
+      </section>
     </div>
-    <table id="table"></table>
-    <p class="note">A lab saves a student's progress within ten minutes of a completed step, at once when a week is
-      completed, and when the lab VM shuts down. GitHub may take up to five minutes to show the newest saves.</p>
-    <div id="detail"></div>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div id="view" class="seg" role="group" aria-label="Table view">
+          <button type="button" data-view="weeks" class="on">Weeks</button><button type="button" data-view="steps">Steps</button>
+        </div>
+        <input id="find" type="search" placeholder="Find a student ID" aria-label="Find a student ID">
+        <select id="filter" aria-label="Show">
+          <option value="all">All students</option>
+          <option value="unfinished">With an unfinished week</option>
+          <option value="finished">Finished Weeks 5 to 8</option>
+          <option value="inactive">Not active for 7 days or more</option>
+          <option value="handedin">Handed in the assessed work</option>
+          <option value="nothandedin">Not handed in the assessed work</option>
+        </select>
+        <span id="chip" class="chip" hidden><span id="chiptext"></span><button type="button" id="chipx" aria-label="Clear">×</button></span>
+        <span class="grow"></span>
+        <span id="count" class="sub"></span>
+        <button id="csv" class="btn" type="button">Export CSV</button>
+        <button id="del" class="btn danger" type="button" disabled>Delete selected</button>
+      </div>
+      <div class="tablewrap"><table id="table"></table></div>
+      <p class="note">A lab saves a student's progress within ten minutes of a completed step, at once when a week is completed or
+        the student presses <i>Save now</i>, and when the lab VM shuts down.</p>
+      <p id="unreadable" class="note" hidden></p>
+    </section>
   </section>
 </main>
+
+<aside id="drawer" class="drawer" hidden aria-label="Student">
+  <div class="drawer-head"><h2 id="dtitle"></h2><button id="dclose" class="btn ghost-dark" type="button" aria-label="Close">✕</button></div>
+  <div id="dbody" class="drawer-body"></div>
+</aside>
+
+<dialog id="confirm">
+  <form method="dialog" id="confirmform">
+    <h2 id="ctitle">Delete saved progress?</h2>
+    <div id="cbody"></div>
+    <label class="typed">Type <b>DELETE</b> to confirm <input id="ctyped" autocomplete="off" spellcheck="false"></label>
+    <p id="cmsg" class="msg"></p>
+    <div class="buttons">
+      <button class="btn" value="cancel" type="submit" formnovalidate>Cancel</button>
+      <button id="cgo" class="btn danger" value="delete" type="button" disabled>Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden role="status"><span id="toasttext"></span><button id="undo" class="btn light" type="button" hidden>Undo</button></div>
+<div id="tip" class="tip" hidden role="tooltip"></div>
 <script src="dashboard.js"></script>
 </body>
 </html>

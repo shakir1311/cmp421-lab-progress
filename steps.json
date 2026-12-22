@@ -1,0 +1,274 @@
+{
+ "weeks": {
+  "5": [
+   {
+    "id": "l1",
+    "part": "Learn",
+    "title": "When input becomes a command"
+   },
+   {
+    "id": "l2",
+    "part": "Learn",
+    "title": "SQL injection"
+   },
+   {
+    "id": "l3",
+    "part": "Learn",
+    "title": "Path traversal"
+   },
+   {
+    "id": "l4",
+    "part": "Learn",
+    "title": "Cross-site scripting and code injection"
+   },
+   {
+    "id": "l5",
+    "part": "Learn",
+    "title": "Unsafe deserialisation"
+   },
+   {
+    "id": "l6",
+    "part": "Learn",
+    "title": "Two ways to find a flaw"
+   },
+   {
+    "id": "l7",
+    "part": "Learn",
+    "title": "Measuring a finder"
+   },
+   {
+    "id": "l8",
+    "part": "Learn",
+    "title": "What counts as a fix"
+   },
+   {
+    "id": "f1",
+    "part": "Find",
+    "title": "Bandit on the six cases"
+   },
+   {
+    "id": "f2",
+    "part": "Find",
+    "title": "VulnLLM-R"
+   },
+   {
+    "id": "f3",
+    "part": "Find",
+    "title": "Compare the finders yourself"
+   },
+   {
+    "id": "f4",
+    "part": "Find",
+    "title": "Make your own VS Code task"
+   },
+   {
+    "id": "x1",
+    "part": "Fix",
+    "title": "Repair a first flaw"
+   },
+   {
+    "id": "x2",
+    "part": "Fix",
+    "title": "Scan the repair again"
+   },
+   {
+    "id": "x3",
+    "part": "Fix",
+    "title": "Repair a second flaw"
+   },
+   {
+    "id": "x4",
+    "part": "Fix",
+    "title": "What you found"
+   }
+  ],
+  "6": [
+   {
+    "id": "w6l1",
+    "part": "Learn",
+    "title": "One answer is not a measurement"
+   },
+   {
+    "id": "w6l2",
+    "part": "Learn",
+    "title": "Learning the wrong clues"
+   },
+   {
+    "id": "w6l3",
+    "part": "Learn",
+    "title": "What a prompt is"
+   },
+   {
+    "id": "w6l4",
+    "part": "Learn",
+    "title": "Has it seen the test before?"
+   },
+   {
+    "id": "w6l5",
+    "part": "Learn",
+    "title": "Questions to ask before you trust a tool"
+   },
+   {
+    "id": "w6t1",
+    "part": "Test",
+    "title": "Same question, several times"
+   },
+   {
+    "id": "w6t2",
+    "part": "Test",
+    "title": "Change the names, keep the code"
+   },
+   {
+    "id": "w6t3",
+    "part": "Test",
+    "title": "Your own prompt"
+   },
+   {
+    "id": "w6j1",
+    "part": "Judge",
+    "title": "Judge the claims"
+   },
+   {
+    "id": "w6j2",
+    "part": "Judge",
+    "title": "Your verdict"
+   }
+  ],
+  "7": [
+   {
+    "id": "w7l1",
+    "part": "Learn",
+    "title": "A patch can pass the checks by doing less"
+   },
+   {
+    "id": "w7l2",
+    "part": "Learn",
+    "title": "How repair tools make patches"
+   },
+   {
+    "id": "w7l3",
+    "part": "Learn",
+    "title": "The checks, and what each can see"
+   },
+   {
+    "id": "w7l4",
+    "part": "Learn",
+    "title": "Can a detector confirm a fix?"
+   },
+   {
+    "id": "w7l5",
+    "part": "Learn",
+    "title": "Before you merge an AI-written repair"
+   },
+   {
+    "id": "w7r1",
+    "part": "Repair",
+    "title": "Choose the repair"
+   },
+   {
+    "id": "w7r2",
+    "part": "Repair",
+    "title": "The tests the checks missed"
+   },
+   {
+    "id": "w7r3",
+    "part": "Repair",
+    "title": "Does the detector notice?"
+   },
+   {
+    "id": "w7r4",
+    "part": "Repair",
+    "title": "Ask VulnLLM-R for a repair"
+   },
+   {
+    "id": "w7j1",
+    "part": "Judge",
+    "title": "Judge the repair claims"
+   },
+   {
+    "id": "w7j2",
+    "part": "Judge",
+    "title": "Your rule"
+   }
+  ],
+  "8": [
+   {
+    "id": "w8l1",
+    "part": "Learn",
+    "title": "AI assistants write vulnerable code too"
+   },
+   {
+    "id": "w8l2",
+    "part": "Learn",
+    "title": "Asking an assistant for secure code"
+   },
+   {
+    "id": "w8l3",
+    "part": "Learn",
+    "title": "Instructions hidden in what the assistant reads"
+   },
+   {
+    "id": "w8l4",
+    "part": "Learn",
+    "title": "Import names are not package names"
+   },
+   {
+    "id": "w8l5",
+    "part": "Learn",
+    "title": "Reviewing AI-written code"
+   },
+   {
+    "id": "w8a1",
+    "part": "Audit",
+    "title": "Audit GPT-4's code"
+   },
+   {
+    "id": "w8a2",
+    "part": "Audit",
+    "title": "Fix the assistant's code"
+   },
+   {
+    "id": "w8a3",
+    "part": "Audit",
+    "title": "Find the injection"
+   },
+   {
+    "id": "w8j1",
+    "part": "Judge",
+    "title": "Would you install this?"
+   },
+   {
+    "id": "w8j2",
+    "part": "Judge",
+    "title": "Your team's rules for AI assistants"
+   }
+  ],
+  "9": [
+   {
+    "id": "cw0",
+    "part": "Assessed",
+    "title": "The assessed work: your own data"
+   },
+   {
+    "id": "cw1",
+    "part": "Assessed",
+    "title": "Task 1: two finders on your twelve functions"
+   },
+   {
+    "id": "cw2",
+    "part": "Assessed",
+    "title": "Task 2: repair two flaws and check the repairs"
+   },
+   {
+    "id": "cw3",
+    "part": "Assessed",
+    "title": "Task 3: audit eight files that an AI assistant wrote"
+   },
+   {
+    "id": "cw4",
+    "part": "Assessed",
+    "title": "Hand in: your results sheet and report"
+   }
+  ]
+ }
+}
