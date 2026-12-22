@@ -79,9 +79,8 @@ function weekCell(w) {
 }
 
 function render() {
-  const q = $("#find").value.trim().toUpperCase(), only = $("#incomplete").checked, tests = $("#showtests").checked;
+  const q = $("#find").value.trim().toUpperCase(), only = $("#incomplete").checked;
   const rows = Object.values(STUDENTS).sort((a, b) => a.id.localeCompare(b.id)).filter((s) => {
-    if (!tests && /^TEST/i.test(s.id)) return false;      // the lab's own tests save under IDs starting with TEST
     if (q && !s.id.includes(q)) return false;
     if (!only) return true;
     return CONFIG.weeks.some((n) => !s.weeks[n] || s.weeks[n].steps.some((x) => x.status !== "done"));
@@ -147,4 +146,3 @@ $("#refresh").onclick = load;
 $("#csv").onclick = csv;
 $("#find").oninput = render;
 $("#incomplete").onchange = render;
-$("#showtests").onchange = render;
